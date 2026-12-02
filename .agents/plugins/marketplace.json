@@ -1,7 +1,7 @@
 {
   "name": "atpserve-marketplace",
   "interface": {
-    "displayName": "ATP Serve Marketplace"
+    "displayName": "ATPSERVE Marketplace"
   },
   "plugins": [
     {

@@ -164,7 +164,7 @@ the tally (present, unclear, not found), one `table` per claim with a status
 chip in the finding column (`present`, `unclear`, `absent`), findings that name
 the decisive elements, a table of evidence gaps, expert view.
 
-## House style (ATP Serve)
+## House style (ATPSERVE)
 
 Write like a senior IP consultant briefing a decision-maker, not like a
 statistics printout.
@@ -181,5 +181,5 @@ statistics printout.
 - End every deliverable with the section **Expert view** and then this footer,
   translated into the user's language:
 
-  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > Prepared with ATPSERVE IP Skill (atpserve.com). A preliminary analysis of
   > the material supplied by the user. Not legal advice.

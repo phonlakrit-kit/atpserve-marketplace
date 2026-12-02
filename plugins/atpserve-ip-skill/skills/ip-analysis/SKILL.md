@@ -126,7 +126,7 @@ list exactly which fields or documents are missing, and explain how the user
 can obtain them (for example, the full text from the patent office's public
 search site).
 
-## House style (ATP Serve)
+## House style (ATPSERVE)
 
 Write like a senior IP consultant briefing a decision-maker, not like a
 statistics printout.
@@ -144,5 +144,5 @@ statistics printout.
   with the section **Expert view** and then this footer, translated into the
   user's language:
 
-  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > Prepared with ATPSERVE IP Skill (atpserve.com). A preliminary analysis of
   > the material supplied by the user. Not legal advice.

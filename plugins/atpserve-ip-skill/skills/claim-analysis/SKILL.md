@@ -173,7 +173,7 @@ section for the dependency map (tag independent claims `independent`), one
 notes column for broad (`unclear`), narrow (`absent`) or clear (`present`)
 terms, findings for the scope assessment, expert view.
 
-## House style (ATP Serve)
+## House style (ATPSERVE)
 
 Write like a senior IP consultant briefing a decision-maker, not like a
 statistics printout.
@@ -190,5 +190,5 @@ statistics printout.
 - End every deliverable with the section **Expert view** and then this footer,
   translated into the user's language:
 
-  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > Prepared with ATPSERVE IP Skill (atpserve.com). A preliminary analysis of
   > the material supplied by the user. Not legal advice.

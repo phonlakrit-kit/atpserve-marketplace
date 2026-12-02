@@ -40,7 +40,7 @@ import html
 import json
 import sys
 
-DEFAULT_FOOTER = ("Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of the "
+DEFAULT_FOOTER = ("Prepared with ATPSERVE IP Skill (atpserve.com). A preliminary analysis of the "
                   "material supplied by the user. Not legal advice.")
 
 CSS = """
@@ -325,7 +325,7 @@ def build(spec, profile=None, infographic=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(spec.get('title', 'IP Insight Brief'))}</title><style>{CSS}</style></head>
 <body class="{'poster' if infographic else ''}"><div class="page">
-<header><div class="brand">{e(spec.get('brand', 'ATP Serve IP Skill'))} · {e(spec.get('kind', 'IP Insight Brief'))}</div>
+<header><div class="brand">{e(spec.get('brand', 'ATPSERVE IP Skill'))} · {e(spec.get('kind', 'IP Insight Brief'))}</div>
 <h1>{e(spec.get('title', ''))}</h1><p class="sub">{e(spec.get('subtitle', ''))}</p></header>
 {headline}<div class="kpis">{kpis}</div>
 {''.join(parts)}{limits}

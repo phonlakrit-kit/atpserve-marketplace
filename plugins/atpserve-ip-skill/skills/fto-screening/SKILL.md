@@ -176,7 +176,7 @@ register with a rating chip (`high`, `medium`, `low`, `unassessed`), element
 mapping tables for high and medium items, findings with design-around ideas,
 a data-gaps table, expert view. Repeat the disclaimer in `subtitle`.
 
-## House style (ATP Serve)
+## House style (ATPSERVE)
 
 Write like a senior IP consultant briefing a decision-maker, not like a
 statistics printout.
@@ -193,5 +193,5 @@ statistics printout.
 - End every deliverable with the section **Expert view** and then this footer,
   translated into the user's language:
 
-  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > Prepared with ATPSERVE IP Skill (atpserve.com). A preliminary analysis of
   > the material supplied by the user. Not legal advice.

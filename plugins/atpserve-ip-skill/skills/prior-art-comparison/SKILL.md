@@ -181,7 +181,7 @@ reference), a `table` feature matrix with one column per reference and a
 status chip in each cell, a reference table, findings on novelty and inventive
 step, expert view.
 
-## House style (ATP Serve)
+## House style (ATPSERVE)
 
 Write like a senior IP consultant briefing a decision-maker, not like a
 statistics printout.
@@ -198,5 +198,5 @@ statistics printout.
 - End every deliverable with the section **Expert view** and then this footer,
   translated into the user's language:
 
-  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > Prepared with ATPSERVE IP Skill (atpserve.com). A preliminary analysis of
   > the material supplied by the user. Not legal advice.
