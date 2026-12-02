@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "atpserve-ip-skill",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "IP analysis skills that work only on the user's own files and text (Excel/CSV patent lists, claims, PDFs): patent data analysis, claim analysis, claim charts, prior art comparison, preliminary FTO screening, and competitor portfolio strategy. No external APIs or MCP servers.",
   "author": {
     "name": "ATPSERVE"
@@ -24,7 +24,10 @@
         "shortDescription": "Analyse your own patent files: landscape, claims, prior art, FTO",
         "developerName": "ATPSERVE",
         "category": "Productivity",
-        "websiteURL": "https://github.com/phonlakrit-kit/atpserve-marketplace"
+        "websiteURL": "https://github.com/phonlakrit-kit/atpserve-marketplace",
+        "brandColor": "#44A1D9",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
       }
     }
   }
