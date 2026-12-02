@@ -109,6 +109,61 @@ End with:
   2. the easiest way to misread this result;
   3. the next step an IP consultant would take, and what it would need.
 
+## Visual deliverable (always)
+
+The result is delivered as visuals first, prose second. Produce all three:
+
+1. **Charts or diagrams in the chat** when a charting or diagram tool is
+   available, so the user sees the picture immediately.
+2. **A visual report**: one self-contained HTML file built with the bundled
+   script. It opens in any browser, works offline, and prints to PDF.
+3. **A one-page infographic** of the same content for sharing.
+
+Write a JSON spec, then run:
+
+```bash
+python3 "<this skill's directory>/scripts/build_report.py" spec.json -o ip-report.html
+python3 "<this skill's directory>/scripts/build_report.py" spec.json --infographic -o ip-infographic.html
+```
+
+Spec fields (write every text value in the user's language):
+
+- `title`, `subtitle`, `kind` (the label beside the brand, such as
+  "IP Insight Brief"), `language` (`th` or `en`)
+- `headline`: the main finding in one sentence
+- `kpis`: up to 6 of `{"value", "label", "note"}`
+- `sections`: a list, in reading order, of
+  - `{"type": "chart", "chart": "column" | "bar" | "shift", "title", "note", "data"}`.
+    `column` and `bar` take `[{"label", "value"}]`; `shift` takes
+    `[{"label", "from", "to"}]` with `from_label`, `to_label`, `unit`.
+  - `{"type": "findings", "title", "labels": [three headings], "items":
+    [{"title", "shows", "means", "next"}]}`
+  - `{"type": "table", "title", "columns", "rows"}`. A cell is text, or
+    `{"status", "label", "text"}` to show a coloured chip. Status is one of
+    `present`, `unclear`, `absent`, `high`, `medium`, `low`, `unassessed`, `info`.
+  - `{"type": "tree", "title", "nodes": [{"id", "label", "parent", "tag"}]}`
+  - `{"type": "text", "title", "body"}`
+  - `{"type": "expert_view", "title", "items": [three points]}`
+- `limits_title`, `limits`: list of data limits
+- `footer`: the house footer in the user's language
+
+Rules for visuals:
+
+- Every chart carries one message; put that message in the chart title or the
+  note. Do not add a chart that only repeats a table.
+- Translate labels (applicant names stay as written). Explain classification
+  codes in words and keep the code in brackets.
+- Numbers in the report must match the analysis exactly. Never round a figure
+  differently in two places.
+- If the script cannot run, deliver the same structure as formatted text with
+  tables, and say that the visual report could not be generated.
+- Send the user the HTML files and say they can be printed to PDF.
+
+For this skill, set `kind` to "Claim Chart". Recommended sections: KPIs with
+the tally (present, unclear, not found), one `table` per claim with a status
+chip in the finding column (`present`, `unclear`, `absent`), findings that name
+the decisive elements, a table of evidence gaps, expert view.
+
 ## House style (ATP Serve)
 
 Write like a senior IP consultant briefing a decision-maker, not like a
