@@ -21,7 +21,7 @@ Ground rules (shared by every skill in this set): use only the supplied
 material, never invent patent facts or legal status, cite sources precisely,
 reply in the user's language.
 
-State clearly at the start and end of the output: this is a classroom
+State clearly at the start and end of the output: this is a preliminary
 screening of a supplied set. It is not a freedom-to-operate opinion. A real FTO
 needs a professional search of in-force patents in each target country and
 review by a registered patent attorney.
