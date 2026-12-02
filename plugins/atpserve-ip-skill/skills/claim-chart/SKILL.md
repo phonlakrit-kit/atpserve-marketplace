@@ -1,12 +1,12 @@
 ---
 name: claim-chart
 description: >
-  This skill should be used when a student asks to "make a claim chart",
+  This skill should be used when a user asks to "make a claim chart",
   "ทำ claim chart", "เทียบข้อถือสิทธิกับผลิตภัณฑ์", "เทียบข้อถือสิทธิกับเอกสารนี้",
   "ตารางเปรียบเทียบข้อถือสิทธิ", "map the claims to this product", "compare this
   patent with that reference", or wants an element-by-element comparison between
   claims and a product, a prior art document, or another patent, all supplied
-  by the student. Works only on the supplied material; no external database.
+  by the user. Works only on the supplied material; no external database.
 metadata:
   version: "0.1.0"
 ---
@@ -18,8 +18,8 @@ supplied target: a product description, a prior art document, or another
 patent.
 
 Ground rules (shared by every skill in this set): use only the supplied
-material, never invent facts, cite sources precisely, reply in the student's
-language, and note that this is a study exercise, not legal advice.
+material, never invent facts, cite sources precisely, reply in the user's
+language, and note that this is a preliminary analysis, not legal advice.
 
 ## Input
 
@@ -48,7 +48,7 @@ reference's status as prior art is unconfirmed.
    quoting the claim language exactly.
 2. For each element, search the target for the corresponding feature. Quote the
    passage or describe the feature, with a pinpoint location: page, paragraph,
-   figure, section, or the student's own description.
+   figure, section, or the user's own description.
 3. Assign a finding:
    - ✅ **Present**: the target clearly shows the element.
    - ⚠️ **Unclear**: partially shown, depends on how a term is interpreted, or
@@ -58,7 +58,7 @@ reference's status as prior art is unconfirmed.
    interpretation or extra evidence would settle it.
 5. Do not fill gaps with assumptions about how a product "probably" works.
    A feature not shown in the supplied material is ❌ or ⚠️, with a note on
-   what evidence the student should collect.
+   what evidence the user should collect.
 
 ## Output
 
@@ -78,12 +78,12 @@ reference's status as prior art is unconfirmed.
     is an inventive step question.
   - Comparison: list shared elements and the distinguishing elements of each.
 - **Evidence gaps**: what to collect to resolve each ⚠️.
-- **Caveat**: a classroom chart is not an infringement or validity opinion.
+- **Caveat**: this chart is not an infringement or validity opinion.
 
-## Teaching notes
+## Explaining the result
 
 - Explain the all-elements rule before presenting the chart.
 - Show how one disputed term can change a finding, and why claim
   interpretation comes before comparison.
-- Encourage the student to chart dependent claims when the independent claim is
+- Encourage the user to chart dependent claims when the independent claim is
   fully ✅, to see how far the match extends.

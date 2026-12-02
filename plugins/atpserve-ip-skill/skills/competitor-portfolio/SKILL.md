@@ -1,7 +1,7 @@
 ---
 name: competitor-portfolio
 description: >
-  This skill should be used when a student supplies patent data for one or more
+  This skill should be used when a user supplies patent data for one or more
   companies and asks to "analyze this company's patent portfolio", "วิเคราะห์พอร์ต
   สิทธิบัตรคู่แข่ง", "เปรียบเทียบพอร์ตสิทธิบัตร", "กลยุทธ์ IP", "วางกลยุทธ์ทรัพย์สินทางปัญญา",
   "คู่แข่งกำลังวิจัยอะไร", "compare these companies' patents", "what is their R&D
@@ -13,12 +13,12 @@ metadata:
 
 # Competitor Portfolio and IP Strategy
 
-Analyse the patent portfolio of one or more companies from the student's data,
+Analyse the patent portfolio of one or more companies from the user's data,
 then turn the findings into IP strategy options.
 
 Ground rules (shared by every skill in this set): use only the supplied
 material, never invent facts, cite file and rows, state sample limits, reply in
-the student's language, and note that this is a study exercise, not legal or
+the user's language, and note that this is a preliminary analysis, not legal or
 business advice.
 
 ## Input
@@ -26,7 +26,7 @@ business advice.
 1. **Patent data**: an Excel/CSV list covering the company or companies. Ask
    how it was collected (search by applicant name, by technology, or both),
    because a technology-limited export shows only part of a portfolio.
-2. **The student's viewpoint**: which company or project is "us", and the
+2. **The user's viewpoint**: which company or project is "us", and the
    decision the analysis should inform (enter a market, file patents, find
    partners, avoid risk). If none is given, write from a neutral analyst's
    viewpoint.
@@ -41,13 +41,13 @@ python3 "<this skill's directory>/scripts/patent_data_profile.py" "<path to file
 ```
 
 Use `--map '{"assignee": "Owner name"}'` to force a column when the automatic
-mapping is wrong. Show the mapping to the student and check data quality
+mapping is wrong. Show the mapping to the user and check data quality
 (duplicates, empty fields, family members counted separately) before analysing.
 If the script cannot run, read the header and count by hand.
 
 Pay special attention to applicant names: list the variants found for each
 company (subsidiaries, former names, spelling differences) and confirm with the
-student which belong together before counting.
+user which belong together before counting.
 
 ## Step 2: Describe each portfolio
 
@@ -91,13 +91,13 @@ Do not present patent counts as proof of market strength or product plans.
 
 ## Step 5: Strategy options
 
-Offer 3 to 5 options for the student's viewpoint, each with the supporting
+Offer 3 to 5 options for the user's viewpoint, each with the supporting
 finding, the benefit, the risk, and what to check first. Draw on these
 families of options:
 
 - **Protect**: where to file, and which claim directions look open.
 - **Avoid**: areas with dense competitor filings that call for an FTO study.
-- **Position**: white space that fits the student's strengths.
+- **Position**: white space that fits the user's strengths.
 - **Partner or license**: holders of complementary portfolios.
 - **Monitor**: applicants, classifications, or keywords to watch.
 - **Alternative protection**: trade secrets, designs, trademarks, or copyright
@@ -115,8 +115,8 @@ families of options:
   check.
 - **Limitations and next steps**.
 
-## Teaching notes
+## Explaining the result
 
 - Explain why applicant name cleaning changes rankings.
 - Explain the difference between counting documents and counting families.
-- Ask the student which finding surprised them, and how they would verify it.
+- Ask the user which finding surprised them, and how they would verify it.

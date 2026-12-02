@@ -29,7 +29,7 @@ a `--map` override.
 ## Rules of thumb
 
 - When two columns could fit one field (for example "Current Assignee" and
-  "Original Assignee"), prefer the current one and tell the student.
+  "Original Assignee"), prefer the current one and tell the user.
 - When there is no country column, the office is taken from the first two
   letters of the publication number if they are letters.
 - When there is no application date, use the priority date, then the

@@ -1,25 +1,25 @@
 ---
 name: prior-art-comparison
 description: >
-  This skill should be used when a student describes an invention and supplies
+  This skill should be used when a user describes an invention and supplies
   documents they have found, and asks "compare my invention with these patents",
   "เทียบการประดิษฐ์กับ prior art", "งานที่ปรากฏอยู่แล้ว", "การประดิษฐ์ของฉันใหม่ไหม",
   "ประเมินความใหม่", "ประเมินขั้นการประดิษฐ์ที่สูงขึ้น", "is my idea novel against
   these references", "rank these references", or "help me plan a prior art
   search". It compares against supplied documents and helps plan a search the
-  student runs themselves; it does not search any database.
+  user runs themselves; it does not search any database.
 metadata:
   version: "0.1.0"
 ---
 
 # Prior Art Comparison
 
-Compare a student's invention with the references they supply, and help them
+Compare a user's invention with the references they supply, and help them
 plan the search they will run themselves.
 
 Ground rules (shared by every skill in this set): use only the supplied
 material, never invent references or facts, cite sources precisely, reply in
-the student's language, and note that this is a study exercise, not legal
+the user's language, and note that this is a preliminary analysis, not legal
 advice.
 
 This skill does not search. A conclusion of "no close prior art in the supplied
@@ -28,7 +28,7 @@ set" is not a conclusion that the invention is new.
 ## Input
 
 1. **The invention**: a description, draft claims, or a disclosure form. If it
-   is vague, ask for the problem solved, the solution, and what the student
+   is vague, ask for the problem solved, the solution, and what the user
    believes is new.
 2. **The references**: an Excel/CSV list (titles and abstracts), full-text
    documents, or pasted excerpts. Note for each whether full text or only an
@@ -39,8 +39,8 @@ set" is not a conclusion that the invention is new.
 ## Mode A: Compare with supplied references
 
 1. **Extract features.** Break the invention into 4 to 8 technical features
-   (F1, F2 ...). Confirm the list with the student if the description was
-   loose. Mark the features the student considers novel.
+   (F1, F2 ...). Confirm the list with the user if the description was
+   loose. Mark the features the user considers novel.
 2. **Screen the references.** For a long list, read titles and abstracts and
    sort into closely related, related, and not relevant, with a one-line
    reason. Analyse the closely related ones in depth.
@@ -66,7 +66,7 @@ set" is not a conclusion that the invention is new.
 
 ## Mode B: Plan a search
 
-When the student has no references yet, prepare a plan they can run in a public
+When the user has no references yet, prepare a plan they can run in a public
 patent search site:
 
 - key concepts and, for each, synonyms in English and Thai;
@@ -89,11 +89,11 @@ patent search site:
   non-patent literature not considered unless supplied.
 - **Next steps**: further searches or documents to obtain.
 
-## Teaching notes
+## Explaining the result
 
 - Explain the difference between novelty (one reference, all features) and
   inventive step (differences that would not be obvious).
-- Explain that the student's own earlier publication can count against them,
+- Explain that the user's own earlier publication can count against them,
   and that grace period rules differ by country.
-- Remind the student that the search is only as good as the query, and that
+- Remind the user that the search is only as good as the query, and that
   non-patent literature also counts as prior art.

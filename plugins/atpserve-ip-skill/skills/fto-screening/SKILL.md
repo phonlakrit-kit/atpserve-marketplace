@@ -1,11 +1,11 @@
 ---
 name: fto-screening
 description: >
-  This skill should be used when a student describes a product or process and
+  This skill should be used when a user describes a product or process and
   supplies a set of patents, and asks for "FTO", "freedom to operate",
   "ตรวจ FTO เบื้องต้น", "ผลิตภัณฑ์นี้เสี่ยงละเมิดสิทธิบัตรไหม", "วิเคราะห์ความเสี่ยงการละเมิด",
   "does my product risk infringing these patents", "which of these patents
-  block us", or "design around". It is a preliminary classroom screening of the
+  block us", or "design around". It is a preliminary preliminary screening of the
   supplied patents only; it does not search any database and is not a legal
   opinion.
 metadata:
@@ -14,12 +14,12 @@ metadata:
 
 # Preliminary FTO Screening
 
-Screen a student's product or process against the patents they supply, and
+Screen a user's product or process against the patents they supply, and
 produce a risk register with reasons.
 
 Ground rules (shared by every skill in this set): use only the supplied
 material, never invent patent facts or legal status, cite sources precisely,
-reply in the student's language.
+reply in the user's language.
 
 State clearly at the start and end of the output: this is a classroom
 screening of a supplied set. It is not a freedom-to-operate opinion. A real FTO
@@ -39,7 +39,7 @@ Ask for whatever is missing.
 ## Process
 
 1. **Decompose the product** into technical features (P1, P2 ...). Confirm the
-   list with the student when the description leaves gaps.
+   list with the user when the description leaves gaps.
 2. **Triage the patents** using only supplied data:
    - **Territory**: is the patent in a target country? A patent elsewhere does
      not block activity in the target country. Family members in the target
@@ -85,10 +85,10 @@ Ask for whatever is missing.
 - **Data gaps**: missing claims, statuses, family members, countries.
 - **Next steps**: what a professional FTO would add.
 
-## Teaching notes
+## Explaining the result
 
 - Explain that FTO concerns other people's patents, while patentability
-  concerns the student's own invention. Having a patent does not give freedom
+  concerns the user's own invention. Having a patent does not give freedom
   to operate.
 - Explain territoriality and that only in-force claims matter.
 - Explain that pending applications can change scope before grant.

@@ -1,7 +1,7 @@
 ---
 name: patent-data-analysis
 description: >
-  This skill should be used when a student provides an Excel or CSV file of
+  This skill should be used when a user provides an Excel or CSV file of
   patent records and asks to "analyze this patent file", "วิเคราะห์ไฟล์ excel
   สิทธิบัตร", "ทำ patent landscape จากไฟล์นี้", "สรุปข้อมูลสิทธิบัตร", "หาแนวโน้มการยื่นจด",
   "ใครเป็นผู้ขอรายใหญ่", "หา white space", "make a patent landscape from my data",
@@ -11,21 +11,21 @@ metadata:
   version: "0.1.0"
 ---
 
-# Patent Data Analysis from a Student's File
+# Patent Data Analysis from a User's File
 
-Turn a student's patent list (Excel or CSV) into a landscape analysis: who
+Turn a user's patent list (Excel or CSV) into a landscape analysis: who
 files, when, where, in which technology, and where the gaps are.
 
 Ground rules (shared by every skill in this set): use only the supplied data,
 never invent facts, cite file and row, state sample limits, reply in the
-student's language, and note that this is a study exercise, not legal advice.
+user's language, and note that this is a preliminary analysis, not legal advice.
 
 ## Step 1: Confirm the input
 
 - Confirm a file is attached. If not, ask for it.
-- Ask (once, briefly) what the file represents if the student has not said: the
+- Ask (once, briefly) what the file represents if the user has not said: the
   search query or topic, the database it came from, and the date of export.
-  Continue without the answer if the student does not know, and record
+  Continue without the answer if the user does not know, and record
   "provenance unknown" in the limitations.
 
 ## Step 2: Profile the file
@@ -48,10 +48,10 @@ If the script cannot run (no Python, or a missing library), do the same steps
 by hand with whatever spreadsheet tools are available: read the header, map the
 columns using `references/column-mapping.md`, then count.
 
-## Step 3: Check the mapping with the student
+## Step 3: Check the mapping with the user
 
 Show a short table: standard field, the column it was mapped to, and percent of
-rows filled. List the columns that were not mapped. Ask the student to correct
+rows filled. List the columns that were not mapped. Ask the user to correct
 any wrong mapping, then rerun with `--map`. Do not ask if the mapping is
 obviously right.
 
@@ -90,11 +90,11 @@ missing and say so.
 
 For sub-area grouping beyond classification codes, read titles and abstracts
 and propose 3 to 6 groups. Show the keyword rule used for each group so the
-student can reproduce it.
+user can reproduce it.
 
 ## Step 5: Deliver
 
-Give the student a report with:
+Give the user a report with:
 
 - **Summary**: 4 to 5 findings, each with a number from the data.
 - **Data set**: file, sheet, number of records, date range, provenance.
@@ -104,17 +104,17 @@ Give the student a report with:
 - **White space hypotheses**.
 - **Notable records**: 3 to 5 rows worth reading in full, with the reason.
 - **Limitations**: what the file does not cover and data quality caveats.
-- **Next questions**: 2 or 3 things the student could investigate next.
+- **Next questions**: 2 or 3 things the user could investigate next.
 
 Draw charts when a charting tool is available (bar for rankings, line or bar
-for years). If the student asks for a file, save tables to Excel and the report
+for years). If the user asks for a file, save tables to Excel and the report
 to a document.
 
-## Teaching notes
+## Explaining the result
 
 - Explain that counts depend on the search query and on whether rows are
   documents or families.
 - Explain that the number of patents measures filing activity, not quality or
   market share.
-- Encourage the student to state a question before reading the charts, and to
+- Encourage the user to state a question before reading the charts, and to
   check any surprising result by opening the underlying rows.
