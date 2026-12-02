@@ -1,0 +1,20 @@
+{
+  "name": "atpserve-marketplace",
+  "interface": {
+    "displayName": "ATP Serve Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "atpserve-ip-skill",
+      "source": {
+        "source": "local",
+        "path": "./plugins/atpserve-ip-skill"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

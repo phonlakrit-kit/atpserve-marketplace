@@ -1,0 +1,88 @@
+---
+name: claim-analysis
+description: >
+  This skill should be used when a student provides patent claims (pasted text,
+  PDF, or Word) and asks to "analyze these claims", "วิเคราะห์ข้อถือสิทธิ",
+  "แยกองค์ประกอบข้อถือสิทธิ", "ข้อถือสิทธินี้คุ้มครองอะไร", "ขอบเขตกว้างหรือแคบ",
+  "parse the claims", "what does claim 1 cover", "which claims are independent",
+  "review my draft claims", or wants a claim dependency map. Works only on the
+  supplied text; no external database.
+metadata:
+  version: "0.1.0"
+---
+
+# Claim Analysis
+
+Parse and interpret patent claims that the student supplies, and explain the
+scope in plain language.
+
+Ground rules (shared by every skill in this set): use only the supplied
+material, never invent claim text or patent facts, cite claim numbers, reply in
+the student's language, and note that this is a study exercise, not legal
+advice.
+
+## Input
+
+Accept claims as pasted text or as a PDF/Word document. Ask for the description
+too when a term needs interpretation; without it, state that interpretation
+relies on the ordinary meaning of the words.
+
+If only a patent number is given, explain that this plugin has no database
+access and ask the student to paste the claims or attach the document.
+
+Quote claim language exactly as supplied. If the text is in Thai, analyse it in
+Thai and do not silently translate claim terms; offer an English gloss next to
+the original when helpful.
+
+## Process
+
+1. **Inventory the claims.** List every claim with its type: independent or
+   dependent, and its category (product, apparatus, system, method, process,
+   use, composition). Note the total and the number of independent claims.
+2. **Build the dependency map.** Show which claims depend on which, as an
+   indented tree. Flag multiple dependencies and any reference to a claim that
+   does not exist.
+3. **Break each independent claim into elements.** Label them 1[pre], 1[a],
+   1[b], and so on. Identify the preamble, the transition phrase, and each body
+   element. One element per row.
+4. **Interpret each element.** State in plain words what it requires. Mark
+   terms that are broad, narrow, functional ("means for", "configured to"),
+   relative ("substantially", "about"), or unclear. Point to the description
+   passage that supports a reading, if the description was supplied.
+5. **Assess scope.** Explain what makes the claim broad or narrow: number of
+   elements, open or closed transition, specific numerical ranges, functional
+   language. Identify the element most likely to be the point of novelty and
+   say why this is an inference.
+6. **Summarise the dependent claims.** Group them by what they add (materials,
+   dimensions, steps, use cases) and note which form useful fallback positions.
+7. **Check for drafting issues** when the claims are the student's own draft:
+   missing antecedent basis ("the sensor" with no earlier "a sensor"),
+   inconsistent terms, unsupported features, unclear relationships between
+   elements, a claim that mixes product and method features, and elements that
+   are not essential and could be moved to a dependent claim.
+
+## Output
+
+- **Overview**: document identified as supplied (number, title if given), claim
+  count, independent claims.
+- **Dependency tree**.
+- **Element table** for each independent claim:
+
+  | Element | Claim language (exact) | Plain meaning | Notes |
+  |---|---|---|---|
+
+- **Scope assessment**: breadth, key limiting elements, likely point of novelty.
+- **Dependent claim summary**.
+- **Drafting observations** (for student drafts), each with a suggested fix.
+- **Questions for further study**: 2 or 3 points the student should check in
+  the description or prosecution history.
+
+## Teaching notes
+
+- Remind the student that every element of a claim must be present for literal
+  infringement, so more elements means a narrower claim.
+- Explain the effect of "comprising" versus "consisting of".
+- Do not state whether a claim is valid or infringed. Explain what would need
+  to be compared, and direct the student to `claim-chart`,
+  `prior-art-comparison`, or `fto-screening`.
+- Do not estimate expiry or legal status from the claims alone.

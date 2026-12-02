@@ -1,0 +1,14 @@
+{
+  "name": "atpserve-marketplace",
+  "description": "Plugins from ATP Serve for intellectual property work and teaching",
+  "owner": {
+    "name": "ATP Serve"
+  },
+  "plugins": [
+    {
+      "name": "atpserve-ip-skill",
+      "source": "./plugins/atpserve-ip-skill",
+      "description": "IP analysis skills that work on your own files (Excel/CSV patent lists, claims, PDFs). No external APIs."
+    }
+  ]
+}

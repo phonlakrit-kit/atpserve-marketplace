@@ -1,0 +1,20 @@
+{
+  "name": "atpserve-ip-skill",
+  "version": "0.1.0",
+  "description": "IP analysis skills that work only on the user's own files and text (Excel/CSV patent lists, claims, PDFs): patent data analysis, claim analysis, claim charts, prior art comparison, preliminary FTO screening, and competitor portfolio strategy. No external APIs or MCP servers.",
+  "author": {
+    "name": "ATP Serve"
+  },
+  "keywords": [
+    "patents",
+    "ip",
+    "education",
+    "patent-landscape",
+    "claim-analysis",
+    "prior-art",
+    "fto",
+    "excel"
+  ],
+  "homepage": "https://github.com/phonlakrit-kit/atpserve-marketplace",
+  "repository": "https://github.com/phonlakrit-kit/atpserve-marketplace"
+}
