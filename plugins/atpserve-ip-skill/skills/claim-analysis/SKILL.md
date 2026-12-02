@@ -77,6 +77,26 @@ the original when helpful.
 - **Questions for further study**: 2 or 3 points the user should check in
   the description or prosecution history.
 
+## Expert lens
+
+Apply these practitioner tests and report the ones that matter:
+
+- **Weakest element test**: which single element could a competitor leave out
+  or replace to fall outside the claim? That element sets the real scope.
+- **Unnecessary limitations**: features in the independent claim that the
+  invention does not need in order to work. Each one narrows the claim for no
+  benefit and belongs in a dependent claim.
+- **Detectability**: could the owner tell from a product on the market that
+  the claim is being used? Claims on internal processing steps are hard to
+  enforce.
+- **Who performs the steps**: a method claim whose steps are split between
+  different parties (user, server, supplier) is hard to assert against any one
+  of them.
+- **Category coverage**: is the same idea protected as a product, a method,
+  and a use where possible?
+- **Fallback ladder**: do the dependent claims form sensible retreat positions
+  if the independent claim is found too broad?
+
 ## Explaining the result
 
 - Remind the user that every element of a claim must be present for literal
@@ -86,3 +106,32 @@ the original when helpful.
   to be compared, and direct the user to `claim-chart`,
   `prior-art-comparison`, or `fto-screening`.
 - Do not estimate expiry or legal status from the claims alone.
+
+## Closing every output
+
+End with:
+
+- **Expert view** (always last, three short bullets):
+  1. the single most important point for a decision;
+  2. the easiest way to misread this result;
+  3. the next step an IP consultant would take, and what it would need.
+
+## House style (ATP Serve)
+
+Write like a senior IP consultant briefing a decision-maker, not like a
+statistics printout.
+
+- Lead with the finding, then the evidence. Never open with method.
+- Every finding has three parts: **what the data shows** (with a number and
+  where it comes from), **what it means**, and **what to do or check next**.
+- Prefer the non-obvious. A finding the user could see by sorting the
+  spreadsheet does not earn a place unless its meaning is spelled out.
+- Name the most likely way the result could be misread, and correct it.
+- Keep generic statements out ("the market is competitive", "innovation is
+  growing"). If a sentence would be true of any data set, delete it.
+- Use plain words first and the technical term second.
+- End every deliverable with the section **Expert view** and then this footer,
+  translated into the user's language:
+
+  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > the material supplied by the user. Not legal advice.

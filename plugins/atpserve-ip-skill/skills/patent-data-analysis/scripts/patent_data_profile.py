@@ -142,6 +142,150 @@ def top(counter, n):
     return [{"name": k, "count": v} for k, v in counter.most_common(n)]
 
 
+ACADEMIC_RE = re.compile(r"UNIV|INSTITUT|COLLEGE|ACADEM|RESEARCH|\bLAB\b|LABORATOR|SCHOOL|มหาวิทยาลัย|สถาบัน|วิทยาลัย|ศูนย์วิจัย|สำนักงานพัฒนา")
+COMPANY_RE = re.compile(r"\bCO\b|\bLTD\b|LIMITED|\bINC\b|CORP|\bLLC\b|GMBH|\bAG\b|\bSA\b|\bPLC\b|COMPANY|บริษัท|จำกัด|ห้างหุ้นส่วน|\bKK\b|\bPTE\b")
+DEAD_RE = re.compile(r"laps|expir|withdraw|abandon|reject|refus|revok|ceased|dead|inactive|สิ้น|ละทิ้ง|หมดอายุ|ถอน|ยกคำขอ|เพิกถอน", re.I)
+
+
+def applicant_type(name):
+    if ACADEMIC_RE.search(name):
+        return "academic_or_research"
+    if COMPANY_RE.search(name):
+        return "company"
+    return "other_or_individual"
+
+
+def build_insights(df, mapping, years, assignee_lists, n):
+    """Derived metrics that support interpretation. Every value is computed from the file."""
+    import datetime
+    ins = {}
+    this_year = datetime.date.today().year
+
+    def values(field, i):
+        return split_values(df.at[i, mapping[field]]) if field in mapping else []
+
+    idx = list(df.index)
+    yr = {i: (int(years[i]) if years is not None and years[i] == years[i] and years[i] is not None else None) for i in idx}
+    known = sorted(y for y in yr.values() if y is not None)
+
+    # Trend
+    if known:
+        complete = [y for y in known if y <= this_year - 2]
+        counts = Counter(known)
+        trend = {"incomplete_years_assumed": [y for y in sorted(counts) if y > this_year - 2],
+                 "peak_year": max(counts, key=lambda y: counts[y]), "peak_count": max(counts.values())}
+        if complete:
+            last = max(complete)
+            recent = [last - 2, last - 1, last]
+            prior = [last - 5, last - 4, last - 3]
+            r, p = sum(counts[y] for y in recent), sum(counts[y] for y in prior)
+            trend["recent_3_complete_years"] = {"years": recent, "records": r}
+            trend["previous_3_years"] = {"years": prior, "records": p}
+            trend["change_pct_recent_vs_previous"] = round(100 * (r - p) / p, 1) if p else None
+            trend["recent_share_of_all_pct"] = round(100 * r / n, 1)
+        ins["trend"] = trend
+
+    # Applicants
+    if assignee_lists is not None:
+        ac = Counter(a for lst in assignee_lists for a in set(lst))
+        types = Counter()
+        for a, c in ac.items():
+            types[applicant_type(a)] += c
+        total = sum(types.values()) or 1
+        ins["applicant_types_pct"] = {k: round(100 * v / total, 1) for k, v in types.most_common()}
+        ins["applicant_type_note"] = "Types are guessed from words in the name; check them before quoting."
+
+        first = {}
+        for lst, i in zip(assignee_lists, idx):
+            for a in lst:
+                if yr[i] is not None:
+                    first[a] = min(first.get(a, 9999), yr[i])
+        if known:
+            cut = max(known) - 3
+            newcomers = sorted(((a, ac[a], y) for a, y in first.items() if y >= cut), key=lambda t: -t[1])
+            ins["new_entrants_last_4_years"] = [{"name": a, "records": c, "first_year": y} for a, c, y in newcomers[:8]]
+
+        all_countries = set()
+        if "country" in mapping:
+            for i in idx:
+                all_countries.update(c.upper() for c in values("country", i))
+        profiles = []
+        for name, cnt in ac.most_common(8):
+            rows = [i for lst, i in zip(assignee_lists, idx) if name in lst]
+            ys = [yr[i] for i in rows if yr[i] is not None]
+            prof = {"name": name, "records": cnt, "type": applicant_type(name)}
+            if ys:
+                prof["first_year"], prof["last_year"] = min(ys), max(ys)
+                last3 = [y for y in ys if y >= max(known) - 2]
+                prof["share_filed_in_last_3_years_pct"] = round(100 * len(last3) / len(ys), 1)
+            if "country" in mapping:
+                cc = Counter(c.upper() for i in rows for c in set(values("country", i)))
+                prof["countries"] = dict(cc.most_common())
+                prof["home_country_share_pct"] = round(100 * cc.most_common(1)[0][1] / len(rows), 1) if cc else None
+                prof["countries_not_filed_in"] = sorted(all_countries - set(cc))
+            for field, key in (("ipc", "top_ipc_subclasses"), ("cpc", "top_cpc_subclasses")):
+                if field in mapping:
+                    sub = Counter()
+                    for i in rows:
+                        codes = {re.sub(r"\s+", "", c).upper()[:4] for c in re.split(r"[;|,\n\r]+", str(df.at[i, mapping[field]]))}
+                        sub.update(c for c in codes if re.match(r"^[A-HY]\d{2}[A-Z]", c))
+                    prof[key] = dict(sub.most_common(4))
+            if "legal_status" in mapping:
+                prof["status"] = dict(Counter(s for i in rows for s in values("legal_status", i)).most_common())
+            profiles.append(prof)
+        ins["top_applicant_profiles"] = profiles
+
+        pairs = Counter()
+        for lst in assignee_lists:
+            u = sorted(set(lst))
+            for a in range(len(u)):
+                for b in range(a + 1, len(u)):
+                    pairs[(u[a], u[b])] += 1
+        ins["co_applications"] = {"records_with_several_applicants": int(sum(1 for lst in assignee_lists if len(set(lst)) > 1)),
+                                  "top_pairs": [{"pair": list(k), "records": v} for k, v in pairs.most_common(5)]}
+
+    # Technology momentum
+    for field in ("ipc", "cpc"):
+        if field in mapping and known:
+            last = max(y for y in known if y <= this_year - 2) if any(y <= this_year - 2 for y in known) else max(known)
+            recent_rows = [i for i in idx if yr[i] is not None and last - 2 <= yr[i] <= last]
+            early_rows = [i for i in idx if yr[i] is not None and yr[i] < last - 2]
+
+            def subs(rows):
+                c = Counter()
+                for i in rows:
+                    codes = {re.sub(r"\s+", "", x).upper()[:4] for x in re.split(r"[;|,\n\r]+", str(df.at[i, mapping[field]]))}
+                    c.update(x for x in codes if re.match(r"^[A-HY]\d{2}[A-Z]", x))
+                return c
+            rc, ec = subs(recent_rows), subs(early_rows)
+            mom = []
+            for code in set(rc) | set(ec):
+                if rc[code] + ec[code] < 5:
+                    continue
+                rs = 100 * rc[code] / len(recent_rows) if recent_rows else 0
+                es = 100 * ec[code] / len(early_rows) if early_rows else 0
+                mom.append({"code": code, "recent_share_pct": round(rs, 1), "earlier_share_pct": round(es, 1),
+                            "shift_points": round(rs - es, 1), "records": rc[code] + ec[code]})
+            mom.sort(key=lambda m: -m["shift_points"])
+            ins[f"{field}_momentum"] = {"recent_years": [last - 2, last], "rising": [m for m in mom if m["shift_points"] > 0][:4],
+                                         "fading": [m for m in mom[::-1] if m["shift_points"] < 0][:4]}
+
+    # Records no longer in force (as written in the file)
+    if "legal_status" in mapping:
+        dead = [i for i in idx if DEAD_RE.search(str(df.at[i, mapping["legal_status"]]))]
+        ins["not_in_force_as_written"] = {"records": len(dead), "share_pct": round(100 * len(dead) / n, 1) if n else 0,
+                                          "note": "Matched on status wording; verify each at the patent office before relying on it."}
+        if "country" in mapping:
+            sc = {}
+            for i in idx:
+                for c in set(values("country", i)):
+                    for st in values("legal_status", i):
+                        sc.setdefault(c.upper(), Counter())[st] += 1
+            ins["status_by_country"] = {c: dict(v.most_common()) for c, v in sorted(sc.items(), key=lambda kv: -sum(kv[1].values()))[:8]}
+    return ins
+
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file")
@@ -287,6 +431,8 @@ def main():
                 "cited_by_count": float(cited.at[i]),
             })
         out["most_cited"] = rows
+
+    out["insights"] = build_insights(df, mapping, years, assignee_lists, n)
 
     json.dump(out, sys.stdout, ensure_ascii=False, indent=2)
     sys.stdout.write("\n")

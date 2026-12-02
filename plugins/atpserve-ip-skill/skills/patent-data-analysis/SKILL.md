@@ -66,55 +66,81 @@ Flag data quality issues before analysing:
 - recent years that are incomplete because applications publish about 18 months
   after filing.
 
-## Step 4: Analyse
+## Step 4: Read the numbers like a consultant
 
-Use whichever of these the data supports. Skip a dimension when its field is
-missing and say so.
+The profiler output has two layers. The top level gives counts (years,
+applicants, countries, classifications, status). The `insights` block gives
+derived signals: trend change between the last three complete years and the
+three before, applicant types, new entrants, a profile of each leading
+applicant (years active, countries, technology mix, status mix, countries not
+filed in), co-applications, classification momentum (rising and fading
+shares), and records no longer in force by status wording.
 
-1. **Filing trend**: records per year (application year, else priority year,
-   else publication year; say which was used). Describe rising, flat, or
-   falling periods and any spikes.
-2. **Applicants**: top applicants and their share. Judge concentration: share
-   of the top 1, top 5, and top 10. Note universities, research institutes,
-   and individuals separately from companies where names make it clear.
-3. **Geography**: filing offices or countries. Point out where protection is
-   sought and where it is absent.
-4. **Technology**: top IPC/CPC subclasses and groups. Explain each leading code
-   in plain words; if unsure of a code's meaning, say so rather than guess.
-5. **Legal status**: counts by status as written in the file. Do not translate
-   unknown status codes into "active" or "expired" without a legend.
-6. **Applicant by year**: for the top applicants, when they were active.
-7. **White space**: technology or geography combinations that look feasible but
-   have few records. Present these as hypotheses to verify, since a gap can
-   come from the search query rather than the market.
+Read `references/expert-playbook.md` now. It explains what each signal usually
+means and the traps in reading it. Then look for findings in this order, and
+keep only those the data supports:
+
+1. **Shape of activity**: growing, flat, or declining, judged on complete years
+   only. If the total is flat, check whether the mix underneath is moving.
+2. **Shift in technology**: which areas are gaining and losing share. Explain
+   each leading code in plain words; if unsure of a code's meaning, say so.
+3. **Who is moving**: leaders that have slowed, applicants that have stopped,
+   and new entrants. A stopped applicant with lapsed rights is a different
+   story from an active one.
+4. **Where protection is and is not**: home-only filers, applicants filing
+   abroad, and markets nobody has filed in.
+5. **Who works with whom**: co-applications between companies and research
+   bodies.
+6. **Rights no longer in force**: how many, whose, in which technology. Treat
+   as leads to verify, never as "free to use".
+7. **White space**: combinations of technology and geography with few records.
+   State these as hypotheses, since a gap can come from the search query.
 
 For sub-area grouping beyond classification codes, read titles and abstracts
-and propose 3 to 6 groups. Show the keyword rule used for each group so the
-user can reproduce it.
+and propose 3 to 6 groups, showing the keyword rule used for each.
 
-## Step 5: Deliver
+Open the underlying rows for anything surprising before reporting it.
 
-Give the user a report with:
+## Step 5: Deliver an IP Insight Brief
 
-- **Summary**: 4 to 5 findings, each with a number from the data.
-- **Data set**: file, sheet, number of records, date range, provenance.
-- **Top applicants table**: rank, applicant, records, share, focus.
-- **Filing trend**: a chart plus a short narrative.
-- **Geography and technology tables**.
-- **White space hypotheses**.
-- **Notable records**: 3 to 5 rows worth reading in full, with the reason.
-- **Limitations**: what the file does not cover and data quality caveats.
-- **Next questions**: 2 or 3 things the user could investigate next.
+Structure (headings in the user's language):
 
-Draw charts when a charting tool is available (bar for rankings, line or bar
-for years). If the user asks for a file, save tables to Excel and the report
-to a document.
+- **Headline**: one sentence a busy reader could repeat. It states the main
+  finding, not the topic.
+- **Numbers to know**: 4 to 6 figures in a compact table, each with a
+  one-line reading.
+- **Key findings**: 4 to 6, ranked by importance, each as *what the data
+  shows / what it means / what to do next*.
+- **Charts**: draw them when a charting tool is available. Choose charts that
+  carry a finding (for example, share shift by technology), not just counts.
+- **Player notes**: one or two lines on each leading applicant, describing its
+  posture in words (expanding abroad, home-only, exited, new specialist).
+- **Opportunities and cautions**: white space hypotheses and risks.
+- **Data and limits**: file, sheet, records, date range, provenance, column
+  mapping issues, incomplete years, and what the file cannot tell.
+- **Expert view** (always last, three short bullets):
+  1. the single most important point for a decision;
+  2. the easiest way to misread this result;
+  3. the next step an IP consultant would take, and what it would need.
 
-## Explaining the result
+If the user asks for a file, save tables to Excel and the brief to a document.
 
-- Explain that counts depend on the search query and on whether rows are
-  documents or families.
-- Explain that the number of patents measures filing activity, not quality or
-  market share.
-- Encourage the user to state a question before reading the charts, and to
-  check any surprising result by opening the underlying rows.
+## House style (ATP Serve)
+
+Write like a senior IP consultant briefing a decision-maker, not like a
+statistics printout.
+
+- Lead with the finding, then the evidence. Never open with method.
+- Every finding has three parts: **what the data shows** (with a number and
+  where it comes from), **what it means**, and **what to do or check next**.
+- Prefer the non-obvious. A finding the user could see by sorting the
+  spreadsheet does not earn a place unless its meaning is spelled out.
+- Name the most likely way the result could be misread, and correct it.
+- Keep generic statements out ("the market is competitive", "innovation is
+  growing"). If a sentence would be true of any data set, delete it.
+- Use plain words first and the technical term second.
+- End every deliverable with the section **Expert view** and then this footer,
+  translated into the user's language:
+
+  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > the material supplied by the user. Not legal advice.

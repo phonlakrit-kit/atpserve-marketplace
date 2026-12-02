@@ -41,7 +41,9 @@ python3 "<this skill's directory>/scripts/patent_data_profile.py" "<path to file
 ```
 
 Use `--map '{"assignee": "Owner name"}'` to force a column when the automatic
-mapping is wrong. Show the mapping to the user and check data quality
+mapping is wrong. The output also contains an `insights` block with a profile
+of each leading applicant, new entrants, co-applications, and technology
+momentum. Show the mapping to the user and check data quality
 (duplicates, empty fields, family members counted separately) before analysing.
 If the script cannot run, read the header and count by hand.
 
@@ -103,20 +105,43 @@ families of options:
 - **Alternative protection**: trade secrets, designs, trademarks, or copyright
   where patents fit poorly.
 
-## Output
+## Output: Competitor IP Brief
 
-- **Summary**: 4 to 5 findings with numbers.
-- **Data set and method**: file, records, how collected, name merges applied.
-- **Portfolio profile** for each company, with charts where a charting tool is
-  available.
-- **Comparison table**.
-- **Interpretation**, labelled as inference.
+- **Headline**: one sentence stating the main strategic finding.
+- **Numbers to know**: 4 to 6 figures, each with a one-line reading.
+- **Portfolio profile** for each company: posture in words first (expanding
+  abroad, home-only, exited, new specialist, research-led), then the evidence.
+  Use the `top_applicant_profiles` entries in the profiler's `insights` block.
+- **Comparison table** (several companies).
+- **What it means**: interpretation, labelled as inference, each point tied to
+  a number.
 - **Strategy options table**: option, supporting finding, benefit, risk, first
   check.
-- **Limitations and next steps**.
+- **Data and limits**: file, records, how collected, name merges applied.
+- **Expert view** (always last, three short bullets):
+  1. the single most important point for a decision;
+  2. the easiest way to misread this result;
+  3. the next step an IP consultant would take, and what it would need.
 
-## Explaining the result
+Read `references/expert-playbook.md` before interpreting; it explains what each
+signal usually means and the traps in reading it.
 
-- Explain why applicant name cleaning changes rankings.
-- Explain the difference between counting documents and counting families.
-- Ask the user which finding surprised them, and how they would verify it.
+## House style (ATP Serve)
+
+Write like a senior IP consultant briefing a decision-maker, not like a
+statistics printout.
+
+- Lead with the finding, then the evidence. Never open with method.
+- Every finding has three parts: **what the data shows** (with a number and
+  where it comes from), **what it means**, and **what to do or check next**.
+- Prefer the non-obvious. A finding the user could see by sorting the
+  spreadsheet does not earn a place unless its meaning is spelled out.
+- Name the most likely way the result could be misread, and correct it.
+- Keep generic statements out ("the market is competitive", "innovation is
+  growing"). If a sentence would be true of any data set, delete it.
+- Use plain words first and the technical term second.
+- End every deliverable with the section **Expert view** and then this footer,
+  translated into the user's language:
+
+  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > the material supplied by the user. Not legal advice.

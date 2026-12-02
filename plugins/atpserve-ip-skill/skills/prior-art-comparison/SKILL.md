@@ -89,6 +89,24 @@ patent search site:
   non-patent literature not considered unless supplied.
 - **Next steps**: further searches or documents to obtain.
 
+## Expert lens
+
+- **Ask about the user's own disclosures first**: has the invention been sold,
+  published, posted online, or shown at an event? Earlier public disclosure by
+  the inventor can destroy novelty; grace periods are limited and differ by
+  country. Raise this even when the user did not ask.
+- **Choose the closest reference deliberately**: the one aimed at the same
+  purpose with the most features in common, not simply the most similar title.
+- **Frame the difference as a problem solved**: what technical effect does the
+  distinguishing feature produce? A difference with no technical effect rarely
+  supports an inventive step.
+- **Mention the petty patent route where relevant** (Thailand): it requires
+  novelty and industrial applicability but not an inventive step, with a
+  shorter term. Present it as an option to discuss with a patent agent.
+- **Be explicit about search coverage**: say what was not searched (other
+  languages, non-patent literature, unpublished applications filed in the last
+  18 months).
+
 ## Explaining the result
 
 - Explain the difference between novelty (one reference, all features) and
@@ -97,3 +115,32 @@ patent search site:
   and that grace period rules differ by country.
 - Remind the user that the search is only as good as the query, and that
   non-patent literature also counts as prior art.
+
+## Closing every output
+
+End with:
+
+- **Expert view** (always last, three short bullets):
+  1. the single most important point for a decision;
+  2. the easiest way to misread this result;
+  3. the next step an IP consultant would take, and what it would need.
+
+## House style (ATP Serve)
+
+Write like a senior IP consultant briefing a decision-maker, not like a
+statistics printout.
+
+- Lead with the finding, then the evidence. Never open with method.
+- Every finding has three parts: **what the data shows** (with a number and
+  where it comes from), **what it means**, and **what to do or check next**.
+- Prefer the non-obvious. A finding the user could see by sorting the
+  spreadsheet does not earn a place unless its meaning is spelled out.
+- Name the most likely way the result could be misread, and correct it.
+- Keep generic statements out ("the market is competitive", "innovation is
+  growing"). If a sentence would be true of any data set, delete it.
+- Use plain words first and the technical term second.
+- End every deliverable with the section **Expert view** and then this footer,
+  translated into the user's language:
+
+  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > the material supplied by the user. Not legal advice.

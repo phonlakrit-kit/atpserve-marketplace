@@ -80,6 +80,18 @@ reference's status as prior art is unconfirmed.
 - **Evidence gaps**: what to collect to resolve each ⚠️.
 - **Caveat**: this chart is not an infringement or validity opinion.
 
+## Expert lens
+
+- **Grade the evidence** behind every finding: *documented* (quoted from the
+  supplied material), *observed* (the user reports seeing it), or *assumed*.
+  Never mark an element as present on an assumption.
+- **Find the decisive element**: the one or two elements where the outcome
+  turns. Say plainly that the rest of the chart matters less.
+- **Flag interpretation dependence**: where a finding flips depending on how a
+  term is read, give both readings.
+- **Check the dates** in a validity-style chart before anything else; a
+  reference that is not earlier than the priority date is not prior art.
+
 ## Explaining the result
 
 - Explain the all-elements rule before presenting the chart.
@@ -87,3 +99,32 @@ reference's status as prior art is unconfirmed.
   interpretation comes before comparison.
 - Encourage the user to chart dependent claims when the independent claim is
   fully ✅, to see how far the match extends.
+
+## Closing every output
+
+End with:
+
+- **Expert view** (always last, three short bullets):
+  1. the single most important point for a decision;
+  2. the easiest way to misread this result;
+  3. the next step an IP consultant would take, and what it would need.
+
+## House style (ATP Serve)
+
+Write like a senior IP consultant briefing a decision-maker, not like a
+statistics printout.
+
+- Lead with the finding, then the evidence. Never open with method.
+- Every finding has three parts: **what the data shows** (with a number and
+  where it comes from), **what it means**, and **what to do or check next**.
+- Prefer the non-obvious. A finding the user could see by sorting the
+  spreadsheet does not earn a place unless its meaning is spelled out.
+- Name the most likely way the result could be misread, and correct it.
+- Keep generic statements out ("the market is competitive", "innovation is
+  growing"). If a sentence would be true of any data set, delete it.
+- Use plain words first and the technical term second.
+- End every deliverable with the section **Expert view** and then this footer,
+  translated into the user's language:
+
+  > Prepared with ATP Serve IP Skill (atpserve.com). A preliminary analysis of
+  > the material supplied by the user. Not legal advice.
